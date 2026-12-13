@@ -1662,6 +1662,8 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
     case'openchat':S.tab='coach';save();render();break;
     case'goplan':openCat('plan');break;
     case'cat':openCat(t.dataset.k);break;
+    case'icondone':iconDone();break;
+    case'iconlater':closeSheet();break;
     case'back':if(history.state?.cat)history.back();else{S.cat='';render();scrollTo(0,0)}break;
   case'pain':openInjury(t.dataset.r||null);break;
   case'psport':S.psport=t.dataset.k;S.ex=null;save();render();break;
@@ -1734,7 +1736,7 @@ function applyLang(){const en=S.lang==='en';document.documentElement.lang=en?'en
     LANG_OBS.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']})}}
 const LOC=()=>S.lang==='en'?'en-US':'he-IL';
 /* ---------- updates: when a new version is published, show it and load it ---------- */
-const APP_VER='20261213230117';
+const APP_VER='20261213230722';
 function updScreen(html){let d=$('#upd');if(!d){d=document.createElement('div');d.id='upd';d.className='upd';document.body.append(d)}d.innerHTML=`<div class="upd-box" dir="rtl" lang="he">${html}</div>`}
 let UPD_T=0;async function checkUpdate(){if(location.protocol!=='https:'||LIVE||Date.now()-UPD_T<5000)return;UPD_T=Date.now();let j;try{j=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){return}
   if(!j?.ver||j.ver===APP_VER)return;const key='upd-'+j.ver;let n=0;try{n=+sessionStorage.getItem(key)||0;sessionStorage.setItem(key,n+1)}catch(e){n=9}
@@ -1746,6 +1748,30 @@ let UPD_T=0;async function checkUpdate(){if(location.protocol!=='https:'||LIVE||
 setTimeout(checkUpdate,1500);setInterval(checkUpdate,10*60*1000);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')checkUpdate()});
 if('serviceWorker' in navigator&&location.protocol==='https:'){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+/* ---------- new app icon: people who installed before see once how to get the blue flame ---------- */
+const ICON_VER='flame1';
+function iconSeen(){try{return localStorage.getItem('plc-icon')===ICON_VER}catch(e){return true}}
+function iconDone(){try{localStorage.setItem('plc-icon',ICON_VER)}catch(e){}closeSheet()}
+function openIconNotice(){
+  const steps=IS_IOS?`<ol class="clean small" style="padding-inline-start:18px;list-style:decimal">
+      <li>לחץ לחיצה ארוכה על האייקון של האפליקציה במסך הבית ← <b>הסר אפליקציה</b> ← <b>מחק ממסך הבית</b>.</li>
+      <li>פתח את הקישור שלמטה ב-Safari.</li>
+      <li>לחץ על כפתור השיתוף ← <b>הוסף למסך הבית</b>.</li></ol>
+     <p class="small muted">כל ההתקדמות שלך שמורה בחשבון, שום דבר לא נמחק.</p>
+     <a class="btn block" href="https://ayalcl.github.io/ayalsite/?browser=1" target="_blank" rel="noopener">פתח ב-Safari</a>`
+   :`<ol class="clean small" style="padding-inline-start:18px;list-style:decimal">
+      <li>פתח את <b>Chrome</b> (הדפדפן עצמו).</li>
+      <li>לחץ על <b>⋮</b> למעלה. אם מופיע <b>"Review app update"</b> או <b>"עדכון אפליקציה"</b>, לחץ עליו ואשר.</li>
+      <li>אם זה עוד לא מופיע, זה יופיע תוך יום-יומיים. אפשר גם להסיר את האפליקציה (לחיצה ארוכה על האייקון ← הסר) ולהתקין שוב.</li></ol>
+     <p class="small muted">כל ההתקדמות שלך שמורה בחשבון, שום דבר לא נמחק.</p>`;
+  sheet(`${head('חדש','אייקון חדש 🔥')}
+   <div style="display:flex;justify-content:center"><img src="icon-flame-192.png" alt="" style="width:120px;height:120px;border-radius:28px;box-shadow:0 10px 40px rgba(37,99,235,.55)"></div>
+   <p>לאפליקציה יש אייקון חדש: אש כחולה. ככה מעדכנים אותו אצלך:</p>${steps}
+   <div class="row" style="gap:8px"><button class="btn ghost" style="flex:1" data-act="iconlater">אחר כך</button><button class="btn ghost" style="flex:1" data-act="icondone">כבר עדכנתי</button></div>`)}
+// people who started after the new icon went live already have it; a browser visit now means a fresh install comes next
+const ICON_LIVE=Date.parse('2026-12-13T21:15:00Z');
+if(!standalone()||(S.t0&&S.t0>ICON_LIVE)){try{localStorage.setItem('plc-icon',ICON_VER)}catch(e){}}
+setTimeout(()=>{if(S.stage==='app'&&standalone()&&!iconSeen()&&!$('#sheetRoot').innerHTML)openIconNotice()},2500);
 render();   // last, after every const/let above exists
 </script>
 </body>
