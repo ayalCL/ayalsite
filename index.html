@@ -176,10 +176,19 @@ textarea,input[type=text],input[type=time],input[type=email]{width:100%;border:1
 
 /* bottom nav */
 .nav{position:fixed;left:0;right:0;bottom:0;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px);z-index:20}
-.nav .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1.25fr 1fr;align-items:end;padding:6px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
+.nav .in{max-width:480px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;padding:6px max(8px,env(safe-area-inset-right,0px)) 8px max(8px,env(safe-area-inset-left,0px))}
 .nav button{background:none;border:0;padding:8px 4px;font-size:13px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:3px}
 .nav button[aria-current="page"]{color:var(--ink)}
 .nav button svg{width:22px;height:22px}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;text-align:start;display:flex;flex-direction:column;gap:4px;min-height:104px;color:var(--ink);font:inherit;cursor:pointer}
+.tile .ico{font-size:28px;line-height:1}.tile b{font-size:17px}.tile .small{color:var(--muted);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tile:active{transform:scale(.98)}
+.backbar{display:flex;align-items:center;gap:10px;margin:0 0 4px}
+.backbtn{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;color:var(--ink);cursor:pointer}
+.todo{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}.todo:first-child{border-top:0}
+.todo .ck{width:22px;height:22px;border-radius:7px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-size:14px}
+.todo.on .ck{background:var(--good);border-color:var(--good);color:#fff}.todo.on .t{text-decoration:line-through;color:var(--muted)}
 .nav .pain{background:var(--accent);color:var(--accent-ink);border-radius:16px;margin:-22px 4px 0;padding:10px 4px;box-shadow:0 6px 18px rgba(221,84,24,.35)}
 
 /* chat */
@@ -245,9 +254,8 @@ ul.clean{margin:0;padding:0 18px 0 0;display:flex;flex-direction:column;gap:4px}
 <div id="app" dir="rtl" lang="he"></div>
 <nav class="nav hidden" id="nav" dir="rtl" lang="he"><div class="in">
   <button data-tab="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>בית</button>
-  <button data-tab="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 9l2 2 4-4M8 15h8"/></svg>התוכנית</button>
-  <button class="pain" id="painBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="5" r="2.5"/><path d="M12 8v7M8 11h8M12 15l-3 6M12 15l3 6"/></svg>משהו כואב?</button>
-  <button data-tab="progress"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M6 15l4-5 4 3 5-7"/></svg>התקדמות</button>
+  <button data-tab="coach"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/></svg>מאמן</button>
+  <button data-tab="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>אני</button>
 </div></nav>
 <div id="composer" class="composer hidden" dir="rtl" lang="he"><div class="in">
   <div class="sugg" id="sugg"></div>
@@ -334,7 +342,7 @@ function makeCustom(name){return{name,sub:'התחום שלך',custom:true,
   plan:[['חימום','10 דק׳: הדרגתי, לפי התחום'],[`תרגול טכניקה: ${name}`,'20 דק׳ ממוקדות בדבר אחד שאתה רוצה לשפר'],['עבודה בעצימות','15-20 דק׳ לפי היכולת שלך'],['שחרור ומתיחות','8 דק׳']],
   ex:['טכניקה כללית','תנועה מרכזית'],metric:{label:'דקות אימון בשבוע',unit:'',q:'כמה דקות התאמנת השבוע?',ph:'למשל 90',vals:[60,90,90,120,150]}}}
 (S.custom||[]).forEach(c=>{SPORTS[c.k]=makeCustom(c.name)});
-if(S.stage==='app')S.tab='home';
+if(S.stage==='app')S.tab='home';S.cat='';
 function dropDemo(){for(const k of Object.keys(S.hist||{})){S.hist[k]=(S.hist[k]||[]).filter(e=>!e.demo);if(!S.hist[k].length)delete S.hist[k]}}
 dropDemo();
 function addCustom(name){name=name.trim();if(!name)return;const hit=Object.entries(SPORTS).find(([k,s])=>s.name===name);
@@ -519,18 +527,20 @@ function installView(){
    <li>לחץ <b>"הוסף"</b>, ופתח את <b>Life Coach</b> מהאייקון</li></ol></div>
    <div class="banner">בכניסה הראשונה מהאייקון, התחבר עם <b>הקוד</b> שמגיע במייל.</div>
    <div style="text-align:center;font-size:30px;color:var(--accent);margin-top:4px" aria-hidden="true">↓</div>`+cont}
+function mainView(){return S.tab==='coach'?coachView():S.tab==='me'?meView():S.cat?catView(S.cat):homeView()}
 function render(){
   const app=$('#app');try{applyLook()}catch(e){}try{applyLang()}catch(e){}
   $('#nav').classList.toggle('hidden',S.stage!=='app');
   $('#composer').classList.toggle('hidden',!(S.stage==='app'&&S.tab==='coach'));
-  document.querySelectorAll('.nav [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===(S.tab==='coach'?'home':S.tab)?'page':'false'));
+  if(S.tab==='plan'||S.tab==='progress'){S.cat=S.tab;S.tab='home'}
+  document.querySelectorAll('.nav [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===S.tab?'page':'false'));
   clock();
   if(needInstall()){$('#nav').classList.add('hidden');$('#composer').classList.add('hidden');app.innerHTML=installView();return}
   if(BOOT&&S.stage!=='app'){app.innerHTML=`<div class="hero" style="text-align:center"><div class="brand" style="font-size:30px">Personal <b>Life</b> Coach</div><p class="muted" style="margin-top:18px">טוען את החשבון שלך…</p></div>`;return}
   if(S.stage==='login')app.innerHTML=loginView();
   else if(S.stage==='onb')app.innerHTML=onbView();
-  else{try{app.innerHTML=topBar()+(S.tab==='home'?homeView():S.tab==='plan'?planView():S.tab==='coach'?coachView():progressView())}
-   catch(e){console.error('view failed',e);fixState();let html='';try{html=topBar()+(S.tab==='home'?homeView():S.tab==='plan'?planView():S.tab==='coach'?coachView():progressView())}catch(e2){}
+  else{try{app.innerHTML=topBar()+mainView()}
+   catch(e){console.error('view failed',e);fixState();let html='';try{html=topBar()+mainView()}catch(e2){}
     app.innerHTML=html||`<div class="hero" style="text-align:center"><div class="brand" style="font-size:30px">Personal <b>Life</b> Coach</div><p class="muted" style="margin-top:18px">משהו השתבש בטעינת המסך.</p><button class="btn" onclick="location.reload()">נסה שוב</button><p class="small muted" dir="ltr" style="margin-top:14px;overflow-wrap:anywhere">${esc(String(e&&e.message||e))}</p></div>`}}
   aiBadge();
   if(S.stage==='app'&&S.tab==='coach'){renderSugg();scrollTo(0,document.body.scrollHeight)}
@@ -737,11 +747,12 @@ function checkNewRewards(){const got=unlocked().filter(r=>!(S.seenRewards||[]).i
 async function resizeAvatar(file){const u=URL.createObjectURL(file);try{const im=new Image();im.src=u;await im.decode();
   const n=256,c=document.createElement('canvas');c.width=n;c.height=n;const x=c.getContext('2d');const sz=Math.min(im.width,im.height);
   x.drawImage(im,(im.width-sz)/2,(im.height-sz)/2,sz,sz,0,0,n,n);return c.toDataURL('image/jpeg',.82)}finally{URL.revokeObjectURL(u)}}
-function openProfile(){const st=streakInfo();const nx=nextReward();const U=unlocked();
+function openProfile(){S.tab='me';S.cat='';closeSheet();save();render();scrollTo(0,0)}
+function profileHtml(){const st=streakInfo();const nx=nextReward();const U=unlocked();
   const sel=(type,id)=>S.look?.[type]===id;
   const tile=r=>{const open=U.includes(r);const sw=r.type==='bg'?`<span class="sw" style="background:${BGS[r.id]}"></span>`:`<span class="ic">${r.icon}</span>`;
     return `<button class="rw ${open?'':'locked'}" type="button" ${open?`data-act="look" data-type="${r.type}" data-id="${r.id}" aria-pressed="${sel(r.type,r.id)}"`:'disabled'}>${sw}<span>${esc(r.name)}</span><span class="small muted">${open?(sel(r.type,r.id)?'פעיל':'לחץ להפעלה'):'🔒 '+r.at+' ימים'}</span></button>`};
-  sheet(`<div class="row between"><div class="eyebrow">הפרופיל שלי</div><button class="x" data-act="close" aria-label="סגור">×</button></div>
+  return (`<div class="row between"><div class="eyebrow">הפרופיל שלי</div></div>
    <div style="display:flex;flex-direction:column;align-items:center;gap:10px">
     <label for="avatarIn" style="cursor:pointer">${avatarHtml(true)}</label><input type="file" id="avatarIn" accept="image/*" class="hidden">
     <label for="avatarIn" class="chip small" style="cursor:pointer">${S.avatar?'החלף תמונה':'📷 הוסף תמונת פרופיל'}</label>
@@ -1219,36 +1230,63 @@ function energyLine(){const e=S.energy[today()];
   if(e==='mid')return 'יום רגיל. עושים את התוכנית כמו שהיא, ובסוף מדווחים מה עבד.';
   if(e==='high')return 'אנרגיה גבוהה! תוסיף סט אחד למשימה המרכזית, אבל לא יותר. שומרים כוח למחר.';
   return 'איך אתה מרגיש היום? זה משנה את התוכנית.'}
-function homeView(){const h=new Date().getHours();const hi=h<12?'בוקר טוב':h<18?'צהריים טובים':'ערב טוב';
-    return `<div class="stack">
-  <div class="onbg"><div class="eyebrow">${new Date().toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}</div><h1 class="disp" style="font-size:48px">${hi}${S.name?', '+esc(S.name):''}</h1></div>
-  ${S.avatar?'':`<section class="card"><div class="row" style="gap:12px;flex-wrap:nowrap">${avatarHtml(false)}<div style="flex:1;min-width:0"><div class="t">הוסף תמונת פרופיל</div><div class="small muted">ככה החברים יזהו אותך, והמסגרות שתרוויח יופיעו עליה.</div></div></div><label for="avatarIn" class="btn ghost block" style="cursor:pointer">📷 בחר תמונה</label><input type="file" id="avatarIn" accept="image/*" class="hidden"></section>`}
-  ${(()=>{const last=[...S.chat].reverse().find(m=>m.role==='assistant');const txt=last?last.content:`היי${S.name?' '+S.name:''}! אני המאמן האישי שלך. ספר לי איך היה היום, או שאל אותי כל דבר על אימון, תזונה או שינה.`;
-    return `<section class="card coachcard"><div class="row" style="gap:10px;flex-wrap:nowrap"><div class="coachav" aria-hidden="true">🧑‍🏫</div><div><div class="t">המאמן שלך</div><div class="small muted">${AI?'מחובר · עונה תוך שניות':'מצב הדגמה'}</div></div></div>
-     <div class="coachbubble">${fmt(txt)}</div>
-     <div class="row" style="gap:6px;flex-wrap:wrap">${['מה האימון היום?','איך היה לי היום?','אני עייף, לוותר היום?'].map(q=>`<button class="chip small" data-act="homesay">${q}</button>`).join('')}</div>
-     <div class="cform homeform"><input type="text" id="homeMsg" placeholder="כתוב למאמן…" enterkeyhint="send"><button class="btn" type="button" data-act="homesend">שלח</button></div>
-     ${S.chat.length>1?'<button class="btn ghost block small" data-act="openchat">לשיחה המלאה ←</button>':''}</section>`})()}
-  ${(()=>{const {items}=planItems();const done=S.done[today()]||{};const n=items.filter((_,i)=>done[i]).length;const open=reportOpen()&&!S.reports.some(r=>r.date===today());
-    return `<button class="card planlink" data-act="goplan"><div><div class="eyebrow">התוכנית להיום</div><div class="t">${n}/${items.length} משימות${open?' · דיווח הערב מחכה לך':''}</div></div><span class="disp" style="font-size:30px;color:var(--accent)">←</span></button>`})()}
-  <section class="card"><div class="row between"><div class="eyebrow">משחקים 🎮</div><span class="disp" style="font-size:30px;color:var(--accent)">${fmtGame(S.gameSec)}</span></div>
-   <p class="small muted" style="margin:0">כל חזרה או שנייה בהחזקה מול המצלמה = דקת משחק.</p>
-   <div class="row" style="gap:8px"><button class="btn" style="flex:1" data-act="games">שחק</button><button class="btn ghost" style="flex:1" data-act="live">להרוויח עוד</button></div></section>
-  ${hasSport()?`<section class="card"><div class="eyebrow">בדיקה חיה 🦴</div><h3>הראה למאמן איך אתה מבצע</h3>${homeTotals()}<button class="btn block" data-act="live">פתח מצלמה עם שלד</button></section>`:''}
-  <section class="card"><div class="row between"><div class="eyebrow">צעדים היום</div><span class="small muted num">יעד ${S.stepGoal.toLocaleString(LOC())}</span></div>
-   ${(()=>{const st=S.steps[today()]||0,pc=Math.min(100,Math.round(st/S.stepGoal*100));return `<div class="row between" style="align-items:flex-end"><span class="disp" style="font-size:52px">${st.toLocaleString(LOC())}</span><span class="small ${pc>=100?'':'muted'}" style="${pc>=100?'color:var(--good);font-weight:700':''}">${pc>=100?'עברת את היעד!':pc+'% מהיעד'}</span></div>
-   <div class="bar"><i style="width:${pc}%"></i></div>`})()}
-   <div class="addrow"><input type="text" inputmode="numeric" id="stepsIn" placeholder="הקלד מספר צעדים"><button class="btn ghost" type="button" data-act="steps">עדכן</button></div>
-   <label class="btn line block small" for="stepsShot" style="cursor:pointer">או העלה צילום מסך מאפליקציית הבריאות</label><input type="file" id="stepsShot" accept="image/*" class="hidden">
-   <p class="small muted">באפליקציה המלאה הצעדים יגיעו אוטומטית מ-Apple Health או Google Fit.</p></section>
-  <section class="card"><div class="row between"><div class="eyebrow">קלוריות היום</div><span class="small muted num">יעד ${S.kcalGoal.toLocaleString(LOC())}</span></div>
+/* ---------- home: today's workout first, then a tile for every category ---------- */
+function foodCards(){return `<section class="card"><div class="row between"><div class="eyebrow">קלוריות היום</div><span class="small muted num">יעד ${S.kcalGoal.toLocaleString(LOC())}</span></div>
    ${(()=>{const M=S.meals[today()]||[];const k=M.reduce((a,m)=>a+m.kcal,0),pr=M.reduce((a,m)=>a+m.protein,0),pc=Math.min(100,Math.round(k/S.kcalGoal*100));
     return `<div class="row between" style="align-items:flex-end"><span class="disp" style="font-size:52px">${k.toLocaleString(LOC())} <span style="font-size:22px">קק״ל</span></span><span class="num small">${pr} גר׳ חלבון</span></div>
     <div class="bar"><i style="width:${pc}%"></i></div>
     ${M.map((m,i)=>`<div class="hist">${m.thumb?`<img src="${m.thumb}" alt="" style="width:44px;height:44px;object-fit:cover;border-radius:8px">`:''}<div style="flex:1;min-width:0"><div class="t">${esc(m.name)}</div><div class="small muted num">${esc(m.time)} · ${m.protein} גר׳ חלבון</div></div><span class="num">${m.kcal}</span><button class="x" data-act="delmeal" data-i="${i}" aria-label="מחק">×</button></div>`).join('')||'<p class="small muted">עוד לא סרקת ארוחות היום.</p>'}`})()}
    <button class="btn" data-act="food">סרוק ארוחה</button></section>
+  <section class="card"><div class="row between"><div class="eyebrow">צעדים היום</div><span class="small muted num">יעד ${S.stepGoal.toLocaleString(LOC())}</span></div>
+   ${(()=>{const st=S.steps[today()]||0,pc=Math.min(100,Math.round(st/S.stepGoal*100));return `<div class="row between" style="align-items:flex-end"><span class="disp" style="font-size:52px">${st.toLocaleString(LOC())}</span><span class="small ${pc>=100?'':'muted'}" style="${pc>=100?'color:var(--good);font-weight:700':''}">${pc>=100?'עברת את היעד!':pc+'% מהיעד'}</span></div>
+   <div class="bar"><i style="width:${pc}%"></i></div>`})()}
+   <div class="addrow"><input type="text" inputmode="numeric" id="stepsIn" placeholder="הקלד מספר צעדים"><button class="btn ghost" type="button" data-act="steps">עדכן</button></div>
+   <label class="btn line block small" for="stepsShot" style="cursor:pointer">או העלה צילום מסך מאפליקציית הבריאות</label><input type="file" id="stepsShot" accept="image/*" class="hidden">
+   <p class="small muted">באפליקציה המלאה הצעדים יגיעו אוטומטית מ-Apple Health או Google Fit.</p></section>`}
+function tiles(){const M=S.meals[today()]||[];const kcal=M.reduce((a,m)=>a+m.kcal,0);const st=S.steps[today()]||0;const inj=activeInj();const T=S.totals||{};
+  const nT=Object.keys(T).filter(id=>LIVE_EX[id]).length;const strk=streakInfo().cur;
+  const last=[...S.chat].reverse().find(m=>m.role==='assistant');
+  const L=[];
+  if(hasSport())L.push(['train','🏋️','אימון',nT?`${nT} תרגילים במעקב · בדיקת שלד ווידאו`:'בדיקת שלד, וידאו לטכניקה']);
+  L.push(['food','🍎','תזונה',`${kcal.toLocaleString(LOC())} קק״ל · ${st.toLocaleString(LOC())} צעדים`]);
+  L.push(['coach','🧑‍🏫','מאמן',last?String(last.content).replace(/[*#_`]/g,'').slice(0,60):'שאל כל דבר']);
+  L.push(['injury','🩹','פציעות',inj.length?`${inj.length} במעקב`:'משהו כואב? מפת גוף']);
+  for(const a of nonSport()){const A=AREAS[a];if(!A)continue;const E=(S.metrics||{})[a]||[];const v=E[E.length-1];
+    L.push(['area:'+a,{sleep:'😴',study:'📚',language:'🗣️',screen:'📵'}[a]||'⭐',A.name,v?`${A.metric.label}: ${v.v??v.value??''}`:A.sub||''])}
+  L.push(['games','🎮','משחקים',`${fmtGame(S.gameSec)} לשחק`]);
+  L.push(['progress','📈','התקדמות',`🔥 ${strk} ימים ברצף`]);
+  L.push(['me','👤','פרופיל',S.name||'התמונה, הפרסים וההגדרות']);
+  return `<div class="tiles">${L.map(([k,i,n,sub])=>`<button class="tile" data-act="cat" data-k="${k}"><span class="ico">${i}</span><b>${esc(n)}</b><span class="small">${esc(sub)}</span></button>`).join('')}</div>`}
+function homeView(){const h=new Date().getHours();const hi=h<12?'בוקר טוב':h<18?'צהריים טובים':'ערב טוב';
+  const {items}=planItems();const done=S.done[today()]||{};const n=items.filter((_,i)=>done[i]).length;const open=reportOpen()&&!S.reports.some(r=>r.date===today());
+  return `<div class="stack">
+  <div class="onbg"><div class="eyebrow">${new Date().toLocaleDateString(LOC(),{weekday:'long',day:'numeric',month:'long'})}</div><h1 class="disp" style="font-size:44px">${hi}${S.name?', '+esc(S.name):''}</h1></div>
+  <section class="card"><div class="row between"><div class="eyebrow">האימון של היום</div><span class="num small muted">${n}/${items.length}</span></div>
+   <div class="bar"><i style="width:${items.length?Math.round(n/items.length*100):0}%"></i></div>
+   <div>${items.slice(0,4).map(([t,d],i)=>`<div class="todo ${done[i]?'on':''}" data-act="cat" data-k="plan" style="cursor:pointer"><span class="ck">${done[i]?'✓':''}</span><div style="flex:1;min-width:0"><div class="t">${esc(t)}</div><div class="small muted">${esc(d)}</div></div></div>`).join('')}</div>
+   ${items.length>4?`<div class="small muted">ועוד ${items.length-4}…</div>`:''}
+   ${open?'<div class="banner">דיווח הערב מחכה לך</div>':''}
+   <div class="row" style="gap:8px">${hasSport()?'<button class="btn" style="flex:1" data-act="live">🦴 התחל עם שלד</button>':''}<button class="btn ${hasSport()?'ghost':''}" style="flex:1" data-act="cat" data-k="plan">לכל התוכנית</button></div></section>
+  ${tiles()}
   </div>`}
-
+function catBack(title){return `<div class="backbar onbg"><button class="backbtn" data-act="back">→ חזרה</button></div>${title?`<h1 class="disp onbg" style="font-size:44px">${title}</h1>`:''}`}
+function catView(c){
+  if(c==='plan')return catBack('')+planView();
+  if(c==='train')return `<div class="stack">${catBack('אימון')}${trainView()}</div>`;
+  if(c==='food')return `<div class="stack">${catBack('תזונה')}${foodCards()}</div>`;
+  if(c==='injury')return `<div class="stack">${catBack('פציעות')}${injuryView()}</div>`;
+  if(c==='progress')return `<div class="stack">${catBack('התקדמות')}${progressView()}</div>`;
+  if(c.startsWith('area:')){const a=c.slice(5),A=AREAS[a];if(!A){S.cat='';return homeView()}
+    return `<div class="stack">${catBack(esc(A.name))}${areaCard(a)}${A.plan?`<section class="card"><div class="eyebrow">מה עושים</div>${A.plan().map(([t,d])=>`<div class="todo"><span class="ck"></span><div><div class="t">${esc(t)}</div><div class="small muted">${esc(d)}</div></div></div>`).join('')}</section>`:''}
+     <button class="btn ghost block" data-act="cat" data-k="coach">שאל את המאמן על ${esc(A.name)}</button></div>`}
+  S.cat='';return homeView()}
+function injuryView(){const act=activeInj(),old=S.injuries.filter(i=>!i.active);
+  return `<section class="card"><h3>משהו כואב?</h3><p class="small muted">סמן על מפת הגוף איפה כואב, והמאמן יתאים לך את התוכנית ויבדוק איתך מחר.</p><button class="btn block" data-act="pain">פתח מפת גוף</button></section>
+  ${act.map(i=>`<section class="card"><div class="row between"><div class="eyebrow">במעקב</div><span class="tag">${esc(i.date||'')}</span></div><h3>${esc(REG[i.region]?.n||'')} ${esc(i.side||'')} · כאב ${i.pain}/10</h3>
+   ${i.result?.likely?`<p class="small">${esc(i.result.likely)}</p>`:''}
+   <div class="row"><button class="btn ghost" data-act="injagain" data-id="${i.id}">עדכן</button><button class="btn ghost" data-act="injbetter" data-id="${i.id}">השתפר, לסגור</button></div></section>`).join('')}
+  ${old.length?`<section class="card"><div class="eyebrow">פציעות שנסגרו</div>${old.slice(-6).reverse().map(i=>`<div class="hist"><div class="t">${esc(REG[i.region]?.n||'')} ${esc(i.side||'')}</div><span class="small muted">${esc(i.date||'')}</span></div>`).join('')}</section>`:''}`}
+function meView(){return `<div class="stack"><section class="card">${profileHtml()}</section></div>`}
 function planView(){const {items,fromReport,fromAI,note}=planItems();const done=S.done[today()]||{};const inj=activeInj();
   const nDone=items.filter((_,i)=>done[i]).length;
   return `<div class="stack">
@@ -1328,16 +1366,12 @@ function metricCard(key,title,m){const E=(S.metrics||{})[key]||[];const last=E[E
    <div class="metric"><div><span class="disp">${esc(last.v)}${m.grade?'':esc(m.unit)}</span><div class="small ${better?'':'muted'}" style="${better?'color:var(--good)':''}">${trend}</div></div>${nums.length>1?sparkSvg(nums):''}</div>
    ${input}</section>`}
 function areaCard(a){const A=AREAS[a];return metricCard(a,`${A.name} · ${A.metric.label}`,A.metric)}
-function progressView(){const areaCards=nonSport().map(areaCard).join('');
-  if(!hasSport())return `<div class="stack"><h1 class="disp onbg" style="font-size:48px">התקדמות</h1>${areaCards}</div>`;
-  if(!S.first||!SPORTS[S.first])S.first=S.sports[0];
-  if(!S.psport||!S.sports.includes(S.psport))S.psport=S.first;const sp=SPORTS[S.psport];if(!S.ex||!sp.ex.includes(S.ex))S.ex=sp.ex[0];
-  const m=sp.metric;const k=S.psport+'|'+S.ex;const H=S.hist[k]||[];const latest=H[H.length-1];
-  return `<div class="stack"><h1 class="disp onbg" style="font-size:48px">התקדמות</h1>${areaCards}
-  <div class="eyebrow" style="margin-top:6px">ספורט</div>
-  <div class="tabs">${S.sports.map(s=>`<button class="chip" data-act="psport" data-k="${s}" aria-pressed="${s===S.psport}">${SPORTS[s].name}</button>`).join('')}</div>
-  ${metricCard(S.psport,m.label,m)}
-  ${totalsCard()}<section class="card"><div class="eyebrow">בדיקה חיה 🦴</div><h3>הראה למאמן איך אתה מבצע</h3><p class="small muted">שלד על הגוף, ספירת חזרות טובות וזמן החזקה, ישר מהמצלמה.</p><button class="btn block" data-act="live">פתח בדיקה חיה</button></section>
+function sportPick(){S.sports=S.sports.filter(k=>SPORTS[k]);if(!S.sports.length)S.sports=['gym'];if(!S.first||!SPORTS[S.first])S.first=S.sports[0];
+  if(!S.psport||!S.sports.includes(S.psport))S.psport=S.first;const sp=SPORTS[S.psport];if(!S.ex||!sp.ex.includes(S.ex))S.ex=sp.ex[0];return sp}
+function trainView(){const sp=sportPick();const k=S.psport+'|'+S.ex;const H=S.hist[k]||[];const latest=H[H.length-1];
+  return `${S.sports.length>1?`<div class="tabs">${S.sports.map(s=>`<button class="chip" data-act="psport" data-k="${s}" aria-pressed="${s===S.psport}">${SPORTS[s].name}</button>`).join('')}</div>`:''}
+  <section class="card"><div class="eyebrow">בדיקה חיה 🦴</div><h3>הראה למאמן איך אתה מבצע</h3><p class="small muted">שלד על הגוף, ספירת חזרות טובות וזמן החזקה, ישר מהמצלמה. כל חזרה = דקת משחק.</p><button class="btn block" data-act="live">פתח מצלמה עם שלד</button></section>
+  ${totalsCard()}
   <section class="card"><div class="eyebrow">בדיקת טכניקה מסרטון</div><h3>שלח סרטון למאמן</h3>
    <div class="tabs">${sp.ex.map(x=>`<button class="chip" data-act="ex" data-x="${esc(x)}" aria-pressed="${x===S.ex}">${esc(x)}</button>`).join('')}</div>
    <div class="banner">טיפ לצילום: ${esc(TIPS[S.ex]||'צלם מהצד, כל הגוף בפריים')}</div>
@@ -1347,8 +1381,13 @@ function progressView(){const areaCards=nonSport().map(areaCard).join('');
    <div id="anaOut"></div>
    ${latest?resultHtml(latest,H[H.length-2]):'<p class="small muted">עוד לא שלחת סרטון בתרגיל הזה. אחרי הסרטון הראשון יופיעו כאן הציון, מה טוב ומה לתקן.</p>'}</section>
   ${H.length?`<section class="card"><div class="row between"><div class="eyebrow">היסטוריה · ${esc(S.ex)}</div>${sparkSvg(H.map(x=>x.score))}</div>
-   ${H.slice().reverse().map(x=>`<div class="hist"><div><div class="small num muted">${esc(x.date)}</div><div class="small">${esc(x.fix?.[0]||'')}</div></div><div class="row">${x.demo?'<span class="tag demo">דוגמה</span>':''}<span class="s">${x.score}</span></div></div>`).join('')}</section>`:''}
-  </div>`}
+   ${H.slice().reverse().map(x=>`<div class="hist"><div><div class="small num muted">${esc(x.date)}</div><div class="small">${esc(x.fix?.[0]||'')}</div></div><div class="row">${x.demo?'<span class="tag demo">דוגמה</span>':''}<span class="s">${x.score}</span></div></div>`).join('')}</section>`:''}`}
+function progressView(){const areaCards=nonSport().map(areaCard).join('');const st=streakInfo();
+  const top=`<section class="card"><div class="row between"><span class="disp" style="font-size:44px">🔥 ${st.cur}</span><span class="small muted">הכי ארוך: ${st.best} ימים</span></div><p class="small muted" style="margin:0">ימים ברצף עם דיווח ערב</p></section>`;
+  if(!hasSport())return top+areaCards;
+  const sp=sportPick();const m=sp.metric;
+  return `${top}${S.sports.length>1?`<div class="tabs">${S.sports.map(s=>`<button class="chip" data-act="psport" data-k="${s}" aria-pressed="${s===S.psport}">${SPORTS[s].name}</button>`).join('')}</div>`:''}
+  ${metricCard(S.psport,m.label,m)}${totalsCard()}${areaCards}`}
 const DEEP_RULES=`איך לתת משוב כמו מאמן מומחה ברמה הגבוהה ביותר:
 - קודם הבן מה הוא מנסה לעשות ובאיזו רמה הוא, ואז חפש את הגורם המגביל העיקרי: הדבר האחד שאם יתוקן, הכי הרבה דברים אחרים יסתדרו. הבדל בין סימפטום (מה רואים) לשורש (למה זה קורה: כוח, גמישות, תזמון, הבנה של התנועה).
 - כל תיקון חייב להיות ספציפי למה שרואים פה, לא עצה כללית. ציין איפה ראית את זה (מספר פריים או רגע בתנועה) ומה בדיוק בגוף (מפרק, זווית, כיוון).
@@ -1626,7 +1665,9 @@ document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(
     case'homesay':S.tab='coach';save();render();sendChat(t.textContent);break;
     case'homesend':{const v=($('#homeMsg')?.value||'').trim();if(!v)break;S.tab='coach';save();render();sendChat(v)}break;
     case'openchat':S.tab='coach';save();render();break;
-    case'goplan':S.tab='plan';save();render();scrollTo(0,0);break;
+    case'goplan':openCat('plan');break;
+    case'cat':openCat(t.dataset.k);break;
+    case'back':if(history.state?.cat)history.back();else{S.cat='';render();scrollTo(0,0)}break;
   case'pain':openInjury(t.dataset.r||null);break;
   case'psport':S.psport=t.dataset.k;S.ex=null;save();render();break;
   case'ex':S.ex=t.dataset.x;save();render();break;
@@ -1662,8 +1703,11 @@ document.addEventListener('input',e=>{if(e.target.id==='painR'){IJ.pain=+e.targe
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('spot')){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}});
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&GAME)save()});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target?.id==='homeMsg'){e.preventDefault();$('[data-act=homesend]')?.click()}});
-document.querySelectorAll('.nav [data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;save();render();scrollTo(0,0)});
-$('#painBtn').onclick=()=>openInjury(null);
+document.querySelectorAll('.nav [data-tab]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.tab;S.cat='';save();render();scrollTo(0,0)});
+// categories open as their own screen; the phone's back button returns home
+function openCat(k){closeSheet();if(k==='coach'){S.tab='coach';S.cat='';save();render();return}if(k==='me'){openProfile();return}if(k==='games'){openGames();return}
+  S.tab='home';S.cat=k;save();try{history.pushState({cat:k},'')}catch(e){}render();scrollTo(0,0)}
+addEventListener('popstate',()=>{if(S.cat){S.cat='';render();scrollTo(0,0)}});
 function submitChat(){const i=$('#chatIn');const v=i.value;if(!v.trim())return;i.value='';sendChat(v)}
 $('#chatSend').addEventListener('click',submitChat);
 $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();submitChat()}});
@@ -1695,7 +1739,7 @@ function applyLang(){const en=S.lang==='en';document.documentElement.lang=en?'en
     LANG_OBS.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['placeholder','title','aria-label']})}}
 const LOC=()=>S.lang==='en'?'en-US':'he-IL';
 /* ---------- updates: when a new version is published, show it and load it ---------- */
-const APP_VER='20261106224305';
+const APP_VER='20261213222106';
 function updScreen(html){let d=$('#upd');if(!d){d=document.createElement('div');d.id='upd';d.className='upd';document.body.append(d)}d.innerHTML=`<div class="upd-box" dir="rtl" lang="he">${html}</div>`}
 let UPD_T=0;async function checkUpdate(){if(location.protocol!=='https:'||LIVE||Date.now()-UPD_T<5000)return;UPD_T=Date.now();let j;try{j=await (await fetch('version.json?t='+Date.now(),{cache:'no-store'})).json()}catch(e){return}
   if(!j?.ver||j.ver===APP_VER)return;const key='upd-'+j.ver;let n=0;try{n=+sessionStorage.getItem(key)||0;sessionStorage.setItem(key,n+1)}catch(e){n=9}
