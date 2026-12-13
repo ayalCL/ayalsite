@@ -1,7 +1,7 @@
 // Offline support for the home-screen app.
 // The page itself is fetched network-first, so a new version shows up on the next open;
 // the cached copy is only used when there is no connection.
-const CACHE_NAME = 'life-coach-v4';
+const CACHE_NAME = 'life-coach-v5';
 const ASSETS = [
   './',
   './index.html',
