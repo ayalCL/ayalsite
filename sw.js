@@ -1,14 +1,14 @@
 // Offline support for the home-screen app.
 // The page itself is fetched network-first, so a new version shows up on the next open;
 // the cached copy is only used when there is no connection.
-const CACHE_NAME = 'life-coach-v7';
+const CACHE_NAME = 'life-coach-v8';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png',
-  './icon-512.png',
-  './apple-touch-icon.png'
+  './icon-flame-192.png',
+  './icon-flame-512.png',
+  './apple-touch-icon-flame.png'
 ];
 
 self.addEventListener('install', (event) => {
